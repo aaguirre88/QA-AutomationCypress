@@ -1,0 +1,14 @@
+{
+  "name": "qa-automation",
+  "version": "1.0.0",
+  "description": "Proyecto de automatizacion de pruebas",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Adriana Aguirre",
+  "license": "ISC",
+  "dependencies": {
+    "cypress": "^15.2.0"
+  }
+}
