@@ -24,13 +24,6 @@ When("el usuario envia la solicitud de login con credenciales validas", function
   });
 });
 
-When("el usuario envia la solicitud de login con credenciales invalidas", function() {
-  const badPayload = { username: 'usuario_invalido', password: 'pass_invalida' };
-  loginService.postLogin(badPayload).then((response) => {
-    cy.wrap(response).as('loginBadResponse');
-  });
-});
-
 Then("el sistema responde con un código de estado 200", function() {
   cy.get('@loginResponse').then((response) => {
     expect(response.status).to.eq(200);

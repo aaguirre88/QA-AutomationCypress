@@ -7,3 +7,4 @@ Feature: API - Login
     Then el sistema responde con un código de estado 200
     And el sistema devuelve un token de autenticacion
     And se guarda el token para futuras solicitudes
+
