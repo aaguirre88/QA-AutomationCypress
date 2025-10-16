@@ -15,6 +15,8 @@
 
 import './commands'
 import 'cypress-plugin-api'
+import 'cypress-terminal-report/src/installLogsCollector';
+
 
 Cypress.on('uncaught:exception', (err, runnable) => {
     // returning false here prevents Cypress from

@@ -40,9 +40,12 @@ Then("el sistema devuelve un token de autenticacion", function() {
 Then("se guarda el token para futuras solicitudes", function() {
   cy.get('@loginResponse').then((response) => {
     const token = response.body && response.body.token;
-    expect(token).to.be.a('string').and.to.have.length.greaterThan(0);
+
+    //Valida el token
+    expect(token, 'token debe existir').to.be.a('string').and.to.have.length.greaterThan(0);
+
+    //Guarda el token en Cypress
     Cypress.env('AUTH_TOKEN', token);
     cy.wrap(token).as('authToken');
   });
 });
-

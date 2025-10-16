@@ -1,36 +1,47 @@
-import { When, Then } from "@badeball/cypress-cucumber-preprocessor";    
-import HeaderPage from '../../../pages/automationExercise/Header';
-import ProductsPage from "../../../pages/automationExercise/ProductsPage";
-import DetailProductPage from "../../../pages/automationExercise/DetailProductPage";
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
+import HeaderPage from '../../../pages/Header';
+import ProductPage from "../../../pages/Product.js";
 
-When("el usuario hace clic en el boton products", function () {           
-   HeaderPage.clickProduct();
-}); 
+const envi = Cypress.env('ENV');
+const url = Cypress.env(`${envi}`).url_automationexercise;
 
-When('el usuario realiza la busqueda del producto {string}', function (product) {
-   ProductsPage.enterSearchProduct(product);
-    ProductsPage.clickSearchButton();
-}); 
-
-When('el usuario obtiene el precio del producto', function () { 
-    ProductsPage.getProductPrice().then(($price) => {
-        const priceText = $price.text().trim();
-        cy.wrap(priceText).as('productPrice');
-    });
-}); 
-
-When('el usuario hace clic en en el boton view product', function () { 
-   ProductsPage.clickViewProduct();
+Given("el usuario abre la web de automation exercise", function () {
+   cy.visit(`${url}`)
 });
 
-Then('el sistema muestra la informacion del producto {string}', function (product) {
-    DetailProductPage.getProductName().should('have.text', product);
+When("el usuario hace clic en el boton products", function () {
+    HeaderPage.clickProduct();
+});
+
+When("el usuario realiza la busqueda del producto {string}", function (productName) {
+    ProductPage.enterSearchProduct(productName);
+    ProductPage.clickSearchButton();
+});
+
+When("el usuario hace clic en en el boton view product", function () {
+    cy.get('.product-image-wrapper').first().click();
+});
+
+When("el usuario hace clic en Add to cart", function () {
+    ProductPage.clickAddToCart();
+});
+
+When('el sistema muestra el mensaje {string}', function (message) {
+    cy.get('.modal-title').should('have.text', message);
+});
+
+When('el usuario hace clic en el boton Continue Shopping', function () {
+    ProductPage.clickContinueShopping();
+});
+
+When('el usuario ve los productos del carrito', function () {
+    HeaderPage.clickCart();
+});
+
+Then('el sistema muestra el producto en el carrito de compras {string}', function (productName) {
+    cy.get('h4 > a').should('have.text', productName);
 }); 
 
-Then('el sistema muestra el mismo precio del producto que se obtuvo en la busqueda', function () {
-    cy.get('@productPrice').then((priceText) => {
-        DetailProductPage.getProductPrice().should('have.text', priceText);
-    });
-}); 
-
-
+Then('el usuario elimina el producto del carrito de compras', function () {
+    ProductPage.clickdeleteProduct();
+});

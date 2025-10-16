@@ -7,15 +7,18 @@
     "cypress:open:dev:chrome": "cypress open --e2e --browser chrome -e ENV=DEV",
     "cypress:open:dev:edge": "cypress open --e2e --browser edge -e ENV=DEV",
     "cypress:open:dev:firefox": "cypress open --e2e --browser firefox -e ENV=DEV",
-    "cypress:runner:e2e:dev:chrome": "cypress run --spec cypress/journeys/features/e2e/**/Login.feature --browser chrome -e ENV=DEV,TAGS=@clase-8",
+    "cypress:runner:e2e:dev:chrome": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=DEV,TAGS=@clase-8",
     "cypress:runner:api:dev:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=DEV",
-    "cypress:runner:e2e:dev:smoke": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=DEV,TAGS=@smoke",
+    "cypress:runner:e2e:dev:cart": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=DEV,TAGS=@cart",
+  "cypress:open:tst": "cypress open --e2e -e ENV=TST",
     "cypress:open:tst:chrome": "cypress open --e2e --browser chrome -e ENV=TST",
     "cypress:open:tst:edge": "cypress open --e2e --browser edge -e ENV=TST",
     "cypress:open:tst:firefox": "cypress open --e2e --browser firefox -e ENV=TST",
     "cypress:runner:e2e:tst:chrome": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=TST",
     "cypress:runner:api:tst:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST",
-    "cypress:runner:api:tst:templates": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST,TAGS=@Templates"
+    "cypress:runner:api:tst:templates": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST,TAGS=@Templates",
+    "cypress:runner:api:tst:random": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST,TAGS=@Random",
+    "cypress:runner:e2e:tst:cart": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=TST,TAGS=@Cart"
   },
   "author": "Adriana Aguirre",
   "license": "ISC",
@@ -23,10 +26,12 @@
     "cypress": "^15.2.0"
   },
   "devDependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "^23.2.0",
+    "@badeball/cypress-cucumber-preprocessor": "^23.2.1",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.6",
     "@faker-js/faker": "^10.0.0",
     "chai": "^6.2.0",
-    "cypress-plugin-api": "^2.11.2"
+    "cypress-plugin-api": "^2.11.2",
+    "cypress-terminal-report": "^7.3.2",
+    "esbuild": "^0.25.11"
   }
 }

@@ -13,7 +13,7 @@
     "enabled": true,
     "output": "reports/cucumber-report.html" 
   },
-  "stepDefinitions": [
+    "stepDefinitions": [
     "[filepath]/**/*.{js,ts}",
     "[filepath].{js,ts}",
     "cypress/journeys/step_definitions/**/*.{js,ts}",
